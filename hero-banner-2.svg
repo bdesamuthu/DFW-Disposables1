@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <defs><linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0a1628"/><stop offset="100%" style="stop-color:#1d3a6a"/></linearGradient></defs>
+  <rect width="1200" height="400" fill="url(#g2)"/>
+  <text x="600" y="180" font-family="Arial" font-size="48" font-weight="bold" fill="white" text-anchor="middle">Free Delivery</text>
+  <text x="600" y="240" font-family="Arial" font-size="24" fill="#88bbff" text-anchor="middle">Across the DFW Metroplex on $150+ orders</text>
+  <text x="600" y="300" font-family="Arial" font-size="16" fill="#888888" text-anchor="middle">Replace with your own banner image (1200x400px)</text>
+</svg>

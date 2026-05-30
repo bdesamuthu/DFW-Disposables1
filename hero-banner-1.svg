@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1c1c1c"/><stop offset="100%" style="stop-color:#3a0a0c"/></linearGradient></defs>
+  <rect width="1200" height="400" fill="url(#g1)"/>
+  <text x="600" y="180" font-family="Arial" font-size="48" font-weight="bold" fill="white" text-anchor="middle">DFW Disposable</text>
+  <text x="600" y="240" font-family="Arial" font-size="24" fill="#aaaaaa" text-anchor="middle">Your #1 Source for Disposable Products</text>
+  <text x="600" y="300" font-family="Arial" font-size="16" fill="#888888" text-anchor="middle">Replace with your own banner image (1200x400px)</text>
+</svg>

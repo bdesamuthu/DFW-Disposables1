@@ -1,0 +1,9 @@
+title: DFW Disposable — Packaging & Supply Co.
+description: Your #1 source for disposable products in the DFW Metroplex
+url: ""
+baseurl: ""
+theme: null
+plugins: []
+exclude:
+  - README.md
+  - .gitignore

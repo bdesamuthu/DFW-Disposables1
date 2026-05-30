@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>DFW Disposable — Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<link rel="stylesheet" href="../css/admin.css"/>
+</head>
+<body>
+
+<!-- ════════ LOGIN SCREEN ════════ -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="lb">DFW</div>
+      <div class="lw"><div class="t1">DISPOSABLE</div><div class="t2">ADMIN PANEL</div></div>
+    </div>
+    <div class="login-title">Admin Access</div>
+    <div class="login-sub">Restricted — authorized personnel only</div>
+    <div class="login-err" id="login-err"><i class="ti ti-alert-circle"></i> Invalid credentials. Please try again.</div>
+    <div class="login-field"><label>Username</label><input type="text" id="admin-user" placeholder="admin" autocomplete="off"/></div>
+    <div class="login-field"><label>Password</label><input type="password" id="admin-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+    <button class="login-btn" onclick="doLogin()"><i class="ti ti-lock-open" style="margin-right:6px;"></i>Sign In to Admin</button>
+    <div class="login-hint">Default: admin / admin123</div>
+  </div>
+</div>
+
+<!-- ════════ ADMIN APP ════════ -->
+<div id="admin-app" class="hidden">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-logo">
+      <div class="badge">DFW</div>
+      <div class="words"><div class="n">DISPOSABLE</div><div class="s">PACKAGING & SUPPLY</div></div>
+    </div>
+    <div class="sb-admin-badge"><i class="ti ti-shield-check"></i><span>ADMIN PANEL</span></div>
+    <div class="sb-nav">
+      <div class="sb-section">Overview</div>
+      <div class="sb-link active" onclick="showSection('dashboard')"><i class="ti ti-layout-dashboard"></i>Dashboard</div>
+
+      <div class="sb-section">Catalog</div>
+      <div class="sb-link" onclick="showSection('products')"><i class="ti ti-package"></i>All Products <span class="badge-count" id="sb-prod-count">96</span></div>
+      <div class="sb-link" onclick="showSection('categories')"><i class="ti ti-category"></i>Categories</div>
+      <div class="sb-link" onclick="showSection('pricing')"><i class="ti ti-tag"></i>Pricing Manager</div>
+
+      <div class="sb-section">Marketing</div>
+      <div class="sb-link" onclick="showSection('promotions')"><i class="ti ti-rosette-discount"></i>Promotions <span class="badge-count" id="sb-promo-count">3</span></div>
+      <div class="sb-link" onclick="showSection('banner')"><i class="ti ti-speakerphone"></i>Info Banner</div>
+      <div class="sb-link" onclick="showSection('hero-editor')"><i class="ti ti-layout-board"></i>Hero Slider</div>
+      <div class="sb-link" onclick="showSection('promo-slider-editor')"><i class="ti ti-carousel-horizontal"></i>Promo Slider</div>
+
+      <div class="sb-section">Settings</div>
+      <div class="sb-link" onclick="showSection('appearance')"><i class="ti ti-brush"></i>Site Appearance</div>
+      <div class="sb-link" onclick="showSection('settings')"><i class="ti ti-settings"></i>Store Settings</div>
+      <div class="sb-link" onclick="showSection('admins')"><i class="ti ti-users"></i>Admin Users</div>
+    </div>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-user-avatar">A</div>
+        <div class="sb-user-info"><div class="name">Admin User</div><div class="role">Super Administrator</div></div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()"><i class="ti ti-logout"></i>Sign Out</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <!-- TOP BAR -->
+    <div class="topbar-admin">
+      <div class="topbar-title" id="page-title"><i class="ti ti-layout-dashboard"></i>Dashboard</div>
+      <div class="topbar-right">
+        <div class="tb-btn" onclick="window.open('dfw-disposable-website.html','_blank')"><i class="ti ti-external-link"></i>View Site</div>
+        <div class="tb-btn tb-btn-red" id="topbar-add-btn" onclick="openAddModal()" style="display:none;"><i class="ti ti-plus"></i><span id="topbar-add-label">Add New</span></div>
+      </div>
+    </div>
+
+    <!-- CONTENT AREA -->
+    <div class="content">
+
+      <!-- ══ DASHBOARD ══ -->
+      <div id="sec-dashboard">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-info">
+              <div class="label">Total Products</div>
+              <div class="value" id="dash-total-prod">96</div>
+              <div class="change neutral">Across 16 categories</div>
+            </div>
+            <div class="stat-ico ico-red"><i class="ti ti-package"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <div class="label">Active Promotions</div>
+              <div class="value" id="dash-total-promo">3</div>
+              <div class="change up"><i class="ti ti-arrow-up" style="font-size:10px;"></i> 1 added this week</div>
+            </div>
+            <div class="stat-ico ico-green"><i class="ti ti-rosette-discount"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <div class="label">Categories</div>
+              <div class="value">16</div>
+              <div class="change neutral">All active</div>
+            </div>
+            <div class="stat-ico ico-blue"><i class="ti ti-category"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <div class="label">Banner Status</div>
+              <div class="value" style="font-size:16px;margin-top:4px;">LIVE</div>
+              <div class="change up">Promo banner active</div>
+            </div>
+            <div class="stat-ico ico-orange"><i class="ti ti-speakerphone"></i></div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:16px;">
+          <!-- Recent Activity -->
+          <div class="table-wrap">
+            <div class="table-toolbar"><span style="font-size:14px;font-weight:600;color:var(--dark);">Recent Activity</span></div>
+            <div style="padding:14px 18px;" id="activity-log">
+              <div class="log-item"><div class="log-dot green"></div><div><div class="log-text">Product <b>8oz Hot Cup</b> price updated to $24.99/cs</div><div class="log-time">2 minutes ago</div></div></div>
+              <div class="log-item"><div class="log-dot blue"></div><div><div class="log-text">New promotion <b>SUMMER10</b> created (10% off)</div><div class="log-time">1 hour ago</div></div></div>
+              <div class="log-item"><div class="log-dot red"></div><div><div class="log-text">Product <b>Foam Plate 6"</b> marked as inactive</div><div class="log-time">3 hours ago</div></div></div>
+              <div class="log-item"><div class="log-dot orange"></div><div><div class="log-text">Site banner updated with new delivery message</div><div class="log-time">Yesterday</div></div></div>
+              <div class="log-item"><div class="log-dot green"></div><div><div class="log-text">New product <b>Bamboo Fork 7"</b> added to Earth Friendly</div><div class="log-time">2 days ago</div></div></div>
+              <div class="log-item"><div class="log-dot blue"></div><div><div class="log-text">Bulk price update applied to <b>Cutlery</b> category</div><div class="log-time">3 days ago</div></div></div>
+            </div>
+          </div>
+          <!-- Quick Actions -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px;">
+              <div style="font-size:14px;font-weight:600;margin-bottom:12px;color:var(--dark);">Quick Actions</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <button class="tb-btn" style="justify-content:flex-start;width:100%;" onclick="showSection('products');openAddModal()"><i class="ti ti-plus"></i>Add New Product</button>
+                <button class="tb-btn" style="justify-content:flex-start;width:100%;" onclick="showSection('promotions');openAddPromo()"><i class="ti ti-rosette-discount"></i>Create Promotion</button>
+                <button class="tb-btn" style="justify-content:flex-start;width:100%;" onclick="showSection('pricing')"><i class="ti ti-tag"></i>Update Pricing</button>
+                <button class="tb-btn" style="justify-content:flex-start;width:100%;" onclick="showSection('banner')"><i class="ti ti-speakerphone"></i>Edit Info Banner</button>
+                <button class="tb-btn" style="justify-content:flex-start;width:100%;" onclick="showSection('hero-editor')"><i class="ti ti-layout-board"></i>Edit Hero Slider</button>
+                <button class="tb-btn" style="justify-content:flex-start;width:100%;" onclick="showSection('promo-slider-editor')"><i class="ti ti-carousel-horizontal"></i>Edit Promo Slider</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,var(--dark),#3a0a0c);border-radius:10px;padding:16px;color:#fff;">
+              <div style="font-size:13px;font-weight:600;margin-bottom:4px;">Site Status</div>
+              <div style="font-size:11px;color:#aaa;margin-bottom:10px;">DFW Disposable is live</div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:#ccc;margin-bottom:6px;"><div style="width:8px;height:8px;background:#4caf50;border-radius:50%;"></div>Website online</div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:#ccc;margin-bottom:6px;"><div style="width:8px;height:8px;background:#4caf50;border-radius:50%;"></div>Promo banner active</div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:#ccc;"><div style="width:8px;height:8px;background:#4caf50;border-radius:50%;"></div>96 products listed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ PRODUCTS ══ -->
+      <div id="sec-products" class="hidden">
+        <div class="sec-hdr">
+          <div class="sec-title"><i class="ti ti-package"></i>All Products</div>
+          <div class="sec-actions">
+            <button class="tb-btn tb-btn-red" onclick="openAddModal()"><i class="ti ti-plus"></i>Add Product</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <div class="table-toolbar">
+            <div class="search-box"><i class="ti ti-search"></i><input type="text" id="prod-search" placeholder="Search products, SKU…" oninput="filterProducts()"/></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <select class="filter-select" id="prod-cat-filter" onchange="filterProducts()">
+                <option value="">All Categories</option>
+                <option>Earth Friendly</option><option>Cutlery</option><option>Cups & Lids</option>
+                <option>Hinged Lid</option><option>Plates, Bowls & Trays</option><option>Napkins</option>
+                <option>Bags</option><option>Food Wraps</option><option>Disposable Apparel</option>
+                <option>Janitorial</option><option>Other Products</option><option>Boxes, Circles & Pads</option>
+                <option>Black Containers</option><option>Aluminum Foil Pans</option>
+                <option>Catering Trays</option><option>Containers</option>
+              </select>
+              <select class="filter-select" id="prod-status-filter" onchange="filterProducts()">
+                <option value="">All Status</option><option value="active">Active</option><option value="inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+          <table id="prod-table">
+            <thead><tr>
+              <th>Product Name</th><th>SKU</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="prod-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ══ CATEGORIES ══ -->
+      <div id="sec-categories" class="hidden">
+        <div class="sec-hdr">
+          <div class="sec-title"><i class="ti ti-category"></i>Product Categories</div>
+          <div class="sec-actions">
+            <button class="tb-btn tb-btn-red" onclick="openAddCatModal()"><i class="ti ti-plus"></i>Add Category</button>
+          </div>
+        </div>
+        <div class="cat-admin-grid" id="cat-admin-grid"></div>
+      </div>
+
+      <!-- ══ PRICING ══ -->
+      <div id="sec-pricing" class="hidden">
+        <div class="sec-hdr">
+          <div class="sec-title"><i class="ti ti-tag"></i>Pricing Manager</div>
+          <div class="sec-actions">
+            <button class="tb-btn" onclick="applyBulkPrice()"><i class="ti ti-percentage"></i>Bulk % Adjust</button>
+            <button class="tb-btn tb-btn-red" onclick="savePricing()"><i class="ti ti-device-floppy"></i>Save All Changes</button>
+          </div>
+        </div>
+        <div style="background:var(--orange-bg);border:1px solid #fcd34d;border-radius:8px;padding:12px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px;">
+          <i class="ti ti-info-circle" style="color:var(--orange);font-size:18px;flex-shrink:0;"></i>
+          <span style="font-size:13px;color:#92400e;">Edit prices inline below. Click <b>Save All Changes</b> when done to apply updates to the live site.</span>
+        </div>
+        <div class="table-wrap">
+          <div class="table-toolbar">
+            <div class="search-box"><i class="ti ti-search"></i><input type="text" id="price-search" placeholder="Search products…" oninput="filterPricing()"/></div>
+            <select class="filter-select" id="price-cat-filter" onchange="filterPricing()">
+              <option value="">All Categories</option>
+              <option>Earth Friendly</option><option>Cutlery</option><option>Cups & Lids</option>
+              <option>Hinged Lid</option><option>Plates, Bowls & Trays</option><option>Napkins</option>
+              <option>Bags</option><option>Food Wraps</option><option>Disposable Apparel</option>
+              <option>Janitorial</option><option>Other Products</option><option>Boxes, Circles & Pads</option>
+              <option>Black Containers</option><option>Aluminum Foil Pans</option>
+              <option>Catering Trays</option><option>Containers</option>
+            </select>
+          </div>
+          <table>
+            <thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Current Price</th><th>New Price</th><th>Unit</th></tr></thead>
+            <tbody id="price-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ══ PROMOTIONS ══ -->
+      <div id="sec-promotions" class="hidden">
+        <div class="sec-hdr">
+          <div class="sec-title"><i class="ti ti-rosette-discount"></i>Promotions & Coupons</div>
+          <div class="sec-actions">
+            <button class="tb-btn tb-btn-red" onclick="openAddPromo()"><i class="ti ti-plus"></i>New Promotion</button>
+          </div>
+        </div>
+        <div class="promo-grid" id="promo-grid"></div>
+      </div>
+
+      <!-- ══ BANNER ══ -->
+      <div id="sec-banner" class="hidden">
+        <div class="sec-hdr"><div class="sec-title"><i class="ti ti-speakerphone"></i>Site Banner Manager</div></div>
+        <div style="display:grid;grid-template-columns:1fr 360px;gap:16px;">
+          <div class="table-wrap" style="padding:22px;">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px;color:var(--dark);">Banner Configuration</div>
+            <div class="form-group"><label>Banner Message 1</label><input type="text" id="ban1" value="No minimum for will-call orders"/></div>
+            <div class="form-group"><label>Banner Message 2</label><input type="text" id="ban2" value="Free delivery in the DFW area with minimum order of $150"/></div>
+            <div class="form-group"><label>Banner Message 3</label><input type="text" id="ban3" value="Serving the DFW Metroplex"/></div>
+            <div class="form-group"><label>Highlight Color</label>
+              <select id="ban-color">
+                <option value="red">Red (Default)</option><option value="dark">Dark/Black</option><option value="green">Green</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Banner Enabled</label>
+              <div class="toggle-wrap">
+                <label class="toggle"><input type="checkbox" id="ban-enabled" checked/><span class="toggle-slider"></span></label>
+                <span class="toggle-label">Banner is currently visible on site</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:4px;">
+              <button class="tb-btn tb-btn-red" onclick="saveBanner()"><i class="ti ti-device-floppy"></i>Save Banner</button>
+              <button class="tb-btn" onclick="previewBanner()"><i class="ti ti-eye"></i>Preview</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="table-wrap" style="padding:18px;">
+              <div style="font-size:14px;font-weight:600;margin-bottom:12px;">Live Preview</div>
+              <div id="banner-preview" style="background:#1c1c1c;border-radius:7px;padding:9px 14px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
+                <span style="color:#ccc;font-size:11px;display:flex;align-items:center;gap:5px;"><span style="color:var(--red);font-size:14px;">●</span> <b style="color:#fff;">No minimum</b> for will-call</span>
+                <span style="color:#ccc;font-size:11px;display:flex;align-items:center;gap:5px;"><span style="color:var(--red);font-size:14px;">●</span> <b style="color:#fff;">Free delivery</b> $150+</span>
+              </div>
+            </div>
+            <div class="table-wrap" style="padding:18px;">
+              <div style="font-size:14px;font-weight:600;margin-bottom:10px;">Tips</div>
+              <div style="font-size:12px;color:var(--gray);line-height:1.7;">
+                • Keep messages under 50 characters<br/>
+                • Use bold words for key offers<br/>
+                • The banner appears below the nav bar<br/>
+                • Disable banner during maintenance
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ SETTINGS ══ -->
+      <div id="sec-settings" class="hidden">
+        <div class="sec-hdr"><div class="sec-title"><i class="ti ti-settings"></i>Store Settings</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+          <div class="table-wrap" style="padding:22px;">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px;">Business Information</div>
+            <div class="form-group"><label>Business Name</label><input type="text" id="s-bizname" value="DFW Disposable Packaging & Supply Co."/></div>
+            <div class="form-group"><label>Phone Number</label><input type="text" id="s-phone" value="(469) 927-9927"/></div>
+            <div class="form-group"><label>Email</label><input type="email" id="s-email" value="info@dfwdisposable.com"/></div>
+            <div class="form-group"><label>Address / Location</label><input type="text" id="s-address" value="DFW Metroplex, Texas"/></div>
+            <div class="form-group"><label>Business Hours (Mon–Fri)</label><input type="text" id="s-hrs1" value="8:00 AM – 5:00 PM"/></div>
+            <div class="form-group"><label>Business Hours (Sat)</label><input type="text" id="s-hrs2" value="8:00 AM – 2:00 PM"/></div>
+            <button class="tb-btn tb-btn-red" onclick="saveBusinessInfo()"><i class="ti ti-device-floppy"></i>Save Info</button>
+          </div>
+          <div class="table-wrap" style="padding:22px;">
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px;">Delivery Settings</div>
+            <div class="form-group"><label>Free Delivery Minimum ($)</label>
+              <div class="input-prefix"><span>$</span><input type="number" id="s-delmin" value="150"/></div>
+            </div>
+            <div class="form-group"><label>Will-Call Minimum ($)</label>
+              <div class="input-prefix"><span>$</span><input type="number" id="s-wcmin" value="0"/></div>
+            </div>
+            <div class="form-group"><label>Delivery Days</label>
+              <select id="s-deldays"><option>Monday – Friday</option><option>Monday – Saturday</option><option>All Week</option></select>
+            </div>
+            <div class="form-group"><label>Delivery Cutoff Time</label><input type="time" id="s-delcut" value="12:00"/></div>
+            <div class="form-group">
+              <label>Delivery Active</label>
+              <div class="toggle-wrap">
+                <label class="toggle"><input type="checkbox" id="s-delactive" checked/><span class="toggle-slider"></span></label>
+                <span class="toggle-label">Deliveries currently available</span>
+              </div>
+            </div>
+            <button class="tb-btn tb-btn-red" onclick="saveDeliverySettings()"><i class="ti ti-device-floppy"></i>Save Settings</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ SITE APPEARANCE ══ -->
+      <div id="sec-appearance" class="hidden">
+        <div class="sec-hdr">
+          <div class="sec-title"><i class="ti ti-brush"></i>Site Appearance</div>
+          <div class="sec-actions">
+            <button class="tb-btn" onclick="previewAppearance()"><i class="ti ti-eye"></i>Preview Changes</button>
+            <button class="tb-btn tb-btn-red" onclick="saveAppearance()"><i class="ti ti-device-floppy"></i>Save & Apply</button>
+          </div>
+        </div>
+
+        <!-- LIVE PREVIEW -->
+        <div class="table-wrap" style="padding:20px;margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:7px;"><i class="ti ti-eye" style="color:var(--red);"></i>Live Header Preview</div>
+          <div id="header-preview-box" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+            <!-- Topbar preview -->
+            <div id="prev-topbar" style="background:#1a1a1a;padding:5px 20px;display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;gap:10px;">
+                <span id="prev-tb-home" style="color:#777;font-size:11px;">Home</span>
+                <span style="color:#555;font-size:11px;">|</span>
+                <span style="color:#777;font-size:11px;">Sign in</span>
+                <span style="color:#555;font-size:11px;">|</span>
+                <span style="color:#777;font-size:11px;">Register</span>
+              </div>
+              <div style="color:#777;font-size:11px;">🛒 Cart</div>
+            </div>
+            <!-- Header preview -->
+            <div id="prev-header" style="background:#c8181e;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:stretch;gap:0;">
+                <div id="prev-logo-badge" style="background:#fff;color:#c8181e;font-size:15px;font-weight:700;padding:8px 13px;border-radius:6px 0 0 6px;letter-spacing:2px;">DFW</div>
+                <div id="prev-logo-words" style="background:#1a1a1a;padding:8px 14px;border-radius:0 6px 6px 0;display:flex;flex-direction:column;justify-content:center;">
+                  <div id="prev-logo-l1" style="color:#fff;font-size:13px;font-weight:600;letter-spacing:3px;">DISPOSABLE</div>
+                  <div id="prev-logo-l2" style="color:#888;font-size:9px;letter-spacing:1.5px;margin-top:2px;">PACKAGING & SUPPLY CO.</div>
+                </div>
+              </div>
+              <div id="prev-phone" style="color:#fff;font-size:13px;font-weight:600;">(469) 927-9927</div>
+            </div>
+            <!-- Nav preview -->
+            <div id="prev-nav" style="background:#c8181e;padding:0 20px;display:flex;gap:0;border-top:1px solid rgba(255,255,255,.15);">
+              <span id="prev-nav-home" style="color:rgba(255,255,255,.85);font-size:11px;padding:9px 12px;border-right:1px solid rgba(255,255,255,.12);">🏠 Home</span>
+              <span id="prev-nav-custom" style="color:rgba(255,255,255,.85);font-size:11px;padding:9px 12px;border-right:1px solid rgba(255,255,255,.12);">Custom Products</span>
+              <span id="prev-nav-delivery" style="color:rgba(255,255,255,.85);font-size:11px;padding:9px 12px;border-right:1px solid rgba(255,255,255,.12);">Delivery</span>
+              <span id="prev-nav-contact" style="color:rgba(255,255,255,.85);font-size:11px;padding:9px 12px;border-right:1px solid rgba(255,255,255,.12);">Contact Us</span>
+              <span id="prev-nav-hours" style="color:rgba(255,255,255,.85);font-size:11px;padding:9px 12px;border-right:1px solid rgba(255,255,255,.12);">Hours</span>
+              <span id="prev-nav-about" style="color:rgba(255,255,255,.85);font-size:11px;padding:9px 12px;border-right:1px solid rgba(255,255,255,.12);">About Us</span>
+              <span id="prev-nav-returns" style="color:rgba(255,255,255,.85);font-size:11px;padding:9px 12px;">Returns</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+
+          <!-- LOGO & BRANDING -->
+          <div class="table-wrap" style="padding:22px;">
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:7px;"><i class="ti ti-building-store" style="color:var(--red);"></i>Logo & Branding</div>
+            <div style="font-size:12px;color:var(--gray);margin-bottom:16px;">Controls the logo badge and company name shown in the header.</div>
+
+            <div class="form-group">
+              <label>Logo Badge Text (short name)</label>
+              <input type="text" id="ap-logo-badge" value="DFW" maxlength="6" oninput="livePreview()" placeholder="e.g. DFW"/>
+              <span class="form-hint">Shown in the red badge. Keep it short (2–5 chars).</span>
+            </div>
+            <div class="form-group">
+              <label>Company Main Name</label>
+              <input type="text" id="ap-logo-name" value="DISPOSABLE" oninput="livePreview()" placeholder="e.g. DISPOSABLE"/>
+              <span class="form-hint">Large text next to the badge. All caps recommended.</span>
+            </div>
+            <div class="form-group">
+              <label>Company Subtitle / Tagline</label>
+              <input type="text" id="ap-logo-sub" value="PACKAGING & SUPPLY CO." oninput="livePreview()" placeholder="e.g. PACKAGING & SUPPLY CO."/>
+              <span class="form-hint">Small text below the company name.</span>
+            </div>
+            <div class="form-group">
+              <label>Browser Tab Title</label>
+              <input type="text" id="ap-page-title" value="DFW Disposable – Packaging & Supply Co." placeholder="Site tab title"/>
+            </div>
+            <div class="form-group">
+              <label>Footer Copyright Name</label>
+              <input type="text" id="ap-footer-name" value="DFW Disposable Packaging & Supply Co." placeholder="Full legal name for footer"/>
+            </div>
+          </div>
+
+          <!-- HEADER & COLORS -->
+          <div class="table-wrap" style="padding:22px;">
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:7px;"><i class="ti ti-palette" style="color:var(--red);"></i>Header Colors</div>
+            <div style="font-size:12px;color:var(--gray);margin-bottom:16px;">Customize the color scheme of the header and navigation.</div>
+
+            <div class="form-group">
+              <label>Header Background Color</label>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <input type="color" id="ap-header-color" value="#c8181e" oninput="livePreview()" style="width:48px;height:38px;border:1px solid var(--border);border-radius:7px;cursor:pointer;padding:2px;"/>
+                <input type="text" id="ap-header-color-hex" value="#c8181e" oninput="syncColor('ap-header-color','ap-header-color-hex');livePreview();" style="flex:1;" placeholder="#c8181e"/>
+              </div>
+              <span class="form-hint">Used for the main header bar and navigation bar.</span>
+            </div>
+            <div class="form-group">
+              <label>Header Preset Colors</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+                <div onclick="setHeaderColor('#c8181e')" style="width:32px;height:32px;background:#c8181e;border-radius:6px;cursor:pointer;border:2px solid #c8181e;" title="Red (Default)"></div>
+                <div onclick="setHeaderColor('#1c1c1c')" style="width:32px;height:32px;background:#1c1c1c;border-radius:6px;cursor:pointer;" title="Dark"></div>
+                <div onclick="setHeaderColor('#1d6fa4')" style="width:32px;height:32px;background:#1d6fa4;border-radius:6px;cursor:pointer;" title="Blue"></div>
+                <div onclick="setHeaderColor('#1a8a4a')" style="width:32px;height:32px;background:#1a8a4a;border-radius:6px;cursor:pointer;" title="Green"></div>
+                <div onclick="setHeaderColor('#7c3aed')" style="width:32px;height:32px;background:#7c3aed;border-radius:6px;cursor:pointer;" title="Purple"></div>
+                <div onclick="setHeaderColor('#d97706')" style="width:32px;height:32px;background:#d97706;border-radius:6px;cursor:pointer;" title="Orange"></div>
+                <div onclick="setHeaderColor('#0f766e')" style="width:32px;height:32px;background:#0f766e;border-radius:6px;cursor:pointer;" title="Teal"></div>
+                <div onclick="setHeaderColor('#be185d')" style="width:32px;height:32px;background:#be185d;border-radius:6px;cursor:pointer;" title="Pink"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Logo Badge Background</label>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <input type="color" id="ap-badge-color" value="#ffffff" oninput="livePreview()" style="width:48px;height:38px;border:1px solid var(--border);border-radius:7px;cursor:pointer;padding:2px;"/>
+                <input type="text" id="ap-badge-color-hex" value="#ffffff" oninput="syncColor('ap-badge-color','ap-badge-color-hex');livePreview();" style="flex:1;" placeholder="#ffffff"/>
+              </div>
+              <span class="form-hint">Badge behind the short logo text (e.g. DFW).</span>
+            </div>
+            <div class="form-group">
+              <label>Logo Badge Text Color</label>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <input type="color" id="ap-badge-text-color" value="#c8181e" oninput="livePreview()" style="width:48px;height:38px;border:1px solid var(--border);border-radius:7px;cursor:pointer;padding:2px;"/>
+                <input type="text" id="ap-badge-text-hex" value="#c8181e" oninput="syncColor('ap-badge-text-color','ap-badge-text-hex');livePreview();" style="flex:1;" placeholder="#c8181e"/>
+              </div>
+            </div>
+          </div>
+
+          <!-- NAVIGATION LINKS -->
+          <div class="table-wrap" style="padding:22px;">
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:7px;"><i class="ti ti-menu-2" style="color:var(--red);"></i>Navigation Links</div>
+            <div style="font-size:12px;color:var(--gray);margin-bottom:16px;">Edit the labels shown in the top navigation bar.</div>
+            <div class="form-group"><label>Nav Link 1 (Home)</label><input type="text" id="nav-l1" value="Home" oninput="livePreview()"/></div>
+            <div class="form-group"><label>Nav Link 2</label><input type="text" id="nav-l2" value="Custom Products" oninput="livePreview()"/></div>
+            <div class="form-group"><label>Nav Link 3</label><input type="text" id="nav-l3" value="Delivery" oninput="livePreview()"/></div>
+            <div class="form-group"><label>Nav Link 4</label><input type="text" id="nav-l4" value="Contact Us" oninput="livePreview()"/></div>
+            <div class="form-group"><label>Nav Link 5</label><input type="text" id="nav-l5" value="Hours" oninput="livePreview()"/></div>
+            <div class="form-group"><label>Nav Link 6</label><input type="text" id="nav-l6" value="About Us" oninput="livePreview()"/></div>
+            <div class="form-group"><label>Nav Link 7</label><input type="text" id="nav-l7" value="Returns" oninput="livePreview()"/></div>
+          </div>
+
+          <!-- CONTACT IN HEADER -->
+          <div class="table-wrap" style="padding:22px;">
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:7px;"><i class="ti ti-phone" style="color:var(--red);"></i>Header Contact Info</div>
+            <div style="font-size:12px;color:var(--gray);margin-bottom:16px;">Contact details displayed in the top-right of the header.</div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="text" id="ap-phone" value="(469) 927-9927" oninput="livePreview()" placeholder="(469) 000-0000"/>
+            </div>
+            <div class="form-group">
+              <label>Show Phone in Header</label>
+              <div class="toggle-wrap">
+                <label class="toggle"><input type="checkbox" id="ap-show-phone" checked onchange="livePreview()"/><span class="toggle-slider"></span></label>
+                <span class="toggle-label">Display phone number in header</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Show Cart Button</label>
+              <div class="toggle-wrap">
+                <label class="toggle"><input type="checkbox" id="ap-show-cart" checked onchange="livePreview()"/><span class="toggle-slider"></span></label>
+                <span class="toggle-label">Show cart button in header</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Info Banner Background</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+                <div onclick="setBannerBg('#1c1c1c','Dark')" style="width:28px;height:28px;background:#1c1c1c;border-radius:5px;cursor:pointer;border:2px solid #555;" title="Dark"></div>
+                <div onclick="setBannerBg('#c8181e','Red')" style="width:28px;height:28px;background:#c8181e;border-radius:5px;cursor:pointer;" title="Red"></div>
+                <div onclick="setBannerBg('#1d6fa4','Blue')" style="width:28px;height:28px;background:#1d6fa4;border-radius:5px;cursor:pointer;" title="Blue"></div>
+                <div onclick="setBannerBg('#1a8a4a','Green')" style="width:28px;height:28px;background:#1a8a4a;border-radius:5px;cursor:pointer;" title="Green"></div>
+              </div>
+              <span class="form-hint" id="banner-bg-label">Currently: Dark</span>
+            </div>
+
+            <div style="background:var(--green-bg);border:1px solid #a7f3d0;border-radius:8px;padding:12px 14px;margin-top:6px;">
+              <div style="font-size:12px;font-weight:600;color:var(--green);margin-bottom:4px;"><i class="ti ti-info-circle"></i> How to Apply Changes</div>
+              <div style="font-size:12px;color:#166534;line-height:1.6;">Click <b>Save & Apply</b> to write all changes to the site config. Then click <b>View Site</b> in the top bar to see the result on the live website.</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- EXPORT CONFIG -->
+        <div class="table-wrap" style="padding:20px;margin-top:4px;">
+          <div style="font-size:14px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:7px;"><i class="ti ti-code" style="color:var(--red);"></i>Generated CSS Config</div>
+          <div style="font-size:12px;color:var(--gray);margin-bottom:10px;">This is the CSS/config block that gets applied to the site when you save. You can also copy and paste it manually.</div>
+          <pre id="config-output" style="background:#1a1a1a;color:#88d4f0;border-radius:8px;padding:14px;font-size:12px;overflow-x:auto;line-height:1.7;white-space:pre-wrap;">/* DFW Disposable — Site Config */
+--header-color: #c8181e;
+--logo-badge: "DFW";
+--logo-name: "DISPOSABLE";
+--logo-sub: "PACKAGING & SUPPLY CO.";
+--phone: "(469) 927-9927";</pre>
+          <button class="tb-btn" style="margin-top:10px;" onclick="copyConfig()"><i class="ti ti-copy"></i>Copy Config</button>
+        </div>
+      </div>
+
+      <!-- ══ ADMIN USERS ══ -->
+      <div id="sec-admins" class="hidden">
+        <div class="sec-hdr">
+          <div class="sec-title"><i class="ti ti-users"></i>Admin Users</div>
+          <div class="sec-actions">
+            <button class="tb-btn tb-btn-red" onclick="openAddAdminModal()"><i class="ti ti-plus"></i>Add Admin</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Last Login</th><th>Actions</th></tr></thead>
+            <tbody id="admins-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+
+      <!-- ══ HERO SLIDER EDITOR ══ -->
+      <div id="sec-hero-editor" class="hidden">
+        <div class="sec-hdr">
+          <div class="sec-title"><i class="ti ti-layout-board"></i>Hero Slider Editor</div>
+          <div class="sec-actions">
+            <button class="tb-btn" onclick="heroEditorAddSlide()"><i class="ti ti-plus"></i>Add Slide</button>
+            <button class="tb-btn tb-btn-red" onclick="saveHeroSlider()"><i class="ti ti-device-floppy"></i>Save Slider</button>
+          </div>
+        </div>
+        <div style="background:var(--orange-bg);border:1px solid #fcd34d;border-radius:8px;padding:11px 16px;margin-bottom:18px;font-size:12px;color:#92400e;display:flex;align-items:center;gap:9px;">
+          <i class="ti ti-info-circle" style="font-size:16px;flex-shrink:0;"></i>
+          Click a slide on the left to edit it. Upload an image or choose a gradient background. Changes show instantly in the preview.
+        </div>
+        <div class="slide-editor-grid">
+          <!-- Slide list -->
+          <div>
+            <div class="reorder-hint"><i class="ti ti-grip-vertical"></i>Click a slide to select and edit</div>
+            <div class="slide-list" id="hero-slide-list"></div>
+            <button class="add-slide-btn" onclick="heroEditorAddSlide()"><i class="ti ti-plus"></i>Add New Slide</button>
+          </div>
+          <!-- Edit panel -->
+          <div class="slide-editor-panel">
+            <div id="hero-edit-no-selection" style="text-align:center;padding:40px 20px;color:var(--gray);">
+              <i class="ti ti-cursor-text" style="font-size:36px;opacity:.3;display:block;margin-bottom:10px;"></i>
+              <p style="font-size:13px;">Select a slide on the left to start editing</p>
+            </div>
+            <div id="hero-edit-form" style="display:none;">
+              <!-- Live preview -->
+              <div id="hero-live-preview" class="slide-preview-box" style="background:linear-gradient(135deg,#1c1c1c,#3a0a0c);margin-bottom:16px;min-height:160px;">
+                <div>
+                  <div class="sp-badge" id="hprev-badge"><i class="ti ti-tag"></i> OFFER</div>
+                  <div class="sp-title" id="hprev-title">Slide Title Here</div>
+                  <div class="sp-sub" id="hprev-sub">Subtitle text goes here</div>
+                  <div class="sp-tags" id="hprev-tags">
+                    <span class="sp-tag">Tag 1</span>
+                    <span class="sp-tag">Tag 2</span>
+                  </div>
+                </div>
+                <div id="hprev-img-wrap">
+                  <div class="sp-img-placeholder"><i class="ti ti-photo"></i></div>
+                </div>
+              </div>
+
+              <input type="hidden" id="hero-edit-idx"/>
+              <div class="form-grid">
+                <div class="form-group full"><label>Slide Title *</label>
+                  <input type="text" id="he-title" placeholder="Your #1 Source for Disposable Products" oninput="heroLiveUpdate()"/>
+                </div>
+                <div class="form-group full"><label>Badge Label (top tag)</label>
+                  <input type="text" id="he-badge" placeholder="e.g. LIMITED OFFER" oninput="heroLiveUpdate()"/>
+                </div>
+                <div class="form-group full"><label>Subtitle / Description</label>
+                  <textarea id="he-sub" rows="2" placeholder="Supporting text shown below the title..." oninput="heroLiveUpdate()"></textarea>
+                </div>
+                <div class="form-group"><label>Tag 1</label><input type="text" id="he-tag1" placeholder="🏪 Will-Call" oninput="heroLiveUpdate()"/></div>
+                <div class="form-group"><label>Tag 2</label><input type="text" id="he-tag2" placeholder="🚚 Free Delivery" oninput="heroLiveUpdate()"/></div>
+                <div class="form-group"><label>Tag 3</label><input type="text" id="he-tag3" placeholder="📦 Bulk Pricing" oninput="heroLiveUpdate()"/></div>
+                <div class="form-group"><label>Button 1 Label</label><input type="text" id="he-btn1" placeholder="Call Us Now"/></div>
+                <div class="form-group"><label>Button 1 Action</label>
+                  <select id="he-btn1-action">
+                    <option value="contact">Go to Contact</option>
+                    <option value="delivery">Go to Delivery</option>
+                    <option value="home">Go to Home</option>
+                    <option value="about">Go to About</option>
+                    <option value="custom">Go to Custom Products</option>
+                    <option value="restaurant">Go to Restaurant Login</option>
+                    <option value="cat-earth-friendly">Category: Earth Friendly</option>
+                    <option value="cat-cutlery">Category: Cutlery</option>
+                    <option value="cat-cups-lids">Category: Cups & Lids</option>
+                    <option value="cat-bags">Category: Bags</option>
+                    <option value="cat-containers">Category: Containers</option>
+                  </select>
+                </div>
+                <div class="form-group"><label>Button 2 Label</label><input type="text" id="he-btn2" placeholder="Delivery Info"/></div>
+                <div class="form-group"><label>Button 2 Action</label>
+                  <select id="he-btn2-action">
+                    <option value="delivery">Go to Delivery</option>
+                    <option value="contact">Go to Contact</option>
+                    <option value="home">Go to Home</option>
+                    <option value="about">Go to About</option>
+                    <option value="custom">Go to Custom Products</option>
+                    <option value="restaurant">Go to Restaurant Login</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Background -->
+              <div style="margin-bottom:16px;">
+                <label style="font-size:12px;font-weight:600;color:var(--dark);display:block;margin-bottom:8px;">Background Style</label>
+                <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+                  <button onclick="setHeroBgMode('gradient')" id="he-mode-gradient" class="tb-btn tb-btn-red" style="font-size:11px;padding:5px 12px;"><i class="ti ti-palette"></i>Gradient</button>
+                  <button onclick="setHeroBgMode('image')" id="he-mode-image" class="tb-btn" style="font-size:11px;padding:5px 12px;"><i class="ti ti-photo"></i>Image</button>
+                </div>
+
+                <!-- Gradient options -->
+                <div id="he-gradient-opts">
+                  <div style="font-size:11px;color:var(--gray);margin-bottom:6px;">Choose gradient preset:</div>
+                  <div class="color-swatch-row" id="he-grad-swatches">
+                    <div class="color-swatch selected" style="background:linear-gradient(135deg,#1c1c1c,#3a0a0c);" onclick="selectHeroGrad(0,this)" title="Dark Red"></div>
+                    <div class="color-swatch" style="background:linear-gradient(135deg,#0a1628,#1d3a6a);" onclick="selectHeroGrad(1,this)" title="Deep Blue"></div>
+                    <div class="color-swatch" style="background:linear-gradient(135deg,#0a2010,#1a5c30);" onclick="selectHeroGrad(2,this)" title="Forest Green"></div>
+                    <div class="color-swatch" style="background:linear-gradient(135deg,#1a0a28,#4a1a6e);" onclick="selectHeroGrad(3,this)" title="Purple"></div>
+                    <div class="color-swatch" style="background:linear-gradient(135deg,#1c1008,#6e3a0a);" onclick="selectHeroGrad(4,this)" title="Burnt Orange"></div>
+                    <div class="color-swatch" style="background:linear-gradient(135deg,#0a1818,#0a4a4a);" onclick="selectHeroGrad(5,this)" title="Teal"></div>
+                    <div class="color-swatch" style="background:linear-gradient(135deg,#1a1208,#5a4a0a);" onclick="selectHeroGrad(6,this)" title="Gold"></div>
+                    <div class="color-swatch" style="background:linear-gradient(135deg,#180818,#4a0a3a);" onclick="selectHeroGrad(7,this)" title="Magenta"></div>
+                  </div>
+                </div>
+
+                <!-- Image options -->
+                <div id="he-image-opts" style="display:none;">
+                  <input type="file" id="he-img-upload" accept="image/*" style="display:none;" onchange="handleHeroImgUpload(this)"/>
+                  <div class="img-upload-zone" id="he-img-dropzone"
+                    onclick="document.getElementById('he-img-upload').click()"
+                    ondragover="event.preventDefault();this.classList.add('drag-over')"
+                    ondragleave="this.classList.remove('drag-over')"
+                    ondrop="handleHeroImgDrop(event)">
+                    <i class="ti ti-cloud-upload"></i>
+                    <div class="iuz-title">Click to upload or drag & drop a banner image</div>
+                    <div class="iuz-sub">JPG, PNG, WebP · Recommended: 1200×400px · Max 5MB</div>
+                  </div>
+                  <div class="img-preview-strip" id="he-img-strip"></div>
+                </div>
+              </div>
+
+              <!-- Accent color -->
+              <div class="form-group">
+                <label>Accent / Highlight Color</label>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <input type="color" id="he-accent" value="#ff8888" oninput="heroLiveUpdate()" style="width:44px;height:36px;border:1px solid var(--border);border-radius:7px;cursor:pointer;padding:2px;"/>
+                  <input type="text" id="he-accent-hex" value="#ff8888" oninput="syncHeroAccent()" placeholder="#ff8888" style="flex:1;"/>
+                </div>
+                <span class="form-hint">Used for highlighted words in the title. Wraps text in &lt;span&gt; tags.</span>
+              </div>
+
+              <div style="display:flex;gap:10px;margin-top:6px;">
+                <button class="tb-btn tb-btn-red" onclick="saveHeroSlide()" style="flex:1;justify-content:center;"><i class="ti ti-check"></i>Apply Changes</button>
+                <button class="tb-btn" onclick="deleteHeroSlide()" style="color:#e53935;border-color:#e53935;"><i class="ti ti-trash"></i>Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ PROMO SLIDER EDITOR ══ -->
+      <div id="sec-promo-slider-editor" class="hidden">
+        <div class="sec-hdr">
+          <div class="sec-title"><i class="ti ti-carousel-horizontal"></i>Promo Slider Editor</div>
+          <div class="sec-actions">
+            <button class="tb-btn" onclick="promoEditorAddSlide()"><i class="ti ti-plus"></i>Add Slide</button>
+            <button class="tb-btn tb-btn-red" onclick="savePromoSlider()"><i class="ti ti-device-floppy"></i>Save Slider</button>
+          </div>
+        </div>
+        <div style="background:var(--blue-bg);border:1px solid #bfdbfe;border-radius:8px;padding:11px 16px;margin-bottom:18px;font-size:12px;color:#1e40af;display:flex;align-items:center;gap:9px;">
+          <i class="ti ti-info-circle" style="font-size:16px;flex-shrink:0;"></i>
+          Edit the header promo slides — the small rotating banner between the DFW logo and phone number. You can also upload an image to use as the slide background.
+        </div>
+        <div class="slide-editor-grid">
+          <!-- Slide list -->
+          <div>
+            <div class="reorder-hint"><i class="ti ti-grip-vertical"></i>Click to select · Changes reflect instantly</div>
+            <div class="slide-list" id="promo-slide-list"></div>
+            <button class="add-slide-btn" onclick="promoEditorAddSlide()"><i class="ti ti-plus"></i>Add New Promo Slide</button>
+          </div>
+          <!-- Edit panel -->
+          <div class="slide-editor-panel">
+            <div id="promo-edit-no-selection" style="text-align:center;padding:40px 20px;color:var(--gray);">
+              <i class="ti ti-cursor-text" style="font-size:36px;opacity:.3;display:block;margin-bottom:10px;"></i>
+              <p style="font-size:13px;">Select a promo slide on the left to edit it</p>
+            </div>
+            <div id="promo-edit-form" style="display:none;">
+              <!-- Live preview of promo slide -->
+              <div style="background:#1c1c1c;border-radius:9px;padding:14px 18px;margin-bottom:16px;display:flex;flex-direction:column;align-items:center;gap:6px;">
+                <div style="font-size:10px;color:#555;margin-bottom:2px;">HEADER PROMO PREVIEW</div>
+                <div id="pprev-badge" style="display:inline-flex;align-items:center;gap:5px;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.5px;"></div>
+                <div id="pprev-text" style="font-size:13px;font-weight:600;color:#fff;text-align:center;"></div>
+                <div id="pprev-img-wrap" style="display:none;margin-top:6px;">
+                  <img id="pprev-img" src="" style="height:50px;border-radius:6px;object-fit:cover;"/>
+                </div>
+              </div>
+
+              <input type="hidden" id="promo-edit-idx-editor"/>
+              <div class="form-group"><label>Badge / Label *</label>
+                <input type="text" id="pe-badge" placeholder="e.g. LIMITED OFFER" oninput="promoLiveUpdate()"/>
+                <span class="form-hint">Short label shown in the red pill. Use ALL CAPS.</span>
+              </div>
+              <div class="form-group"><label>Slide Text *</label>
+                <input type="text" id="pe-text" placeholder="🎉 10% OFF all Earth Friendly products! Use code ECO10" oninput="promoLiveUpdate()"/>
+                <span class="form-hint">Use emoji for visual punch. Wrap key words in asterisks for bold: *word*</span>
+              </div>
+              <div class="form-group"><label>Badge Icon (Tabler icon name)</label>
+                <input type="text" id="pe-icon" placeholder="ti-rosette-discount" oninput="promoLiveUpdate()"/>
+                <span class="form-hint">e.g. ti-truck, ti-leaf, ti-star, ti-building-restaurant</span>
+              </div>
+
+              <!-- Promo image upload -->
+              <div style="margin-bottom:14px;">
+                <label style="font-size:12px;font-weight:600;color:var(--dark);display:block;margin-bottom:8px;">Background Image (optional)</label>
+                <input type="file" id="pe-img-upload" accept="image/*" style="display:none;" onchange="handlePromoImgUpload(this)"/>
+                <div class="img-upload-zone" id="pe-img-dropzone"
+                  onclick="document.getElementById('pe-img-upload').click()"
+                  ondragover="event.preventDefault();this.classList.add('drag-over')"
+                  ondragleave="this.classList.remove('drag-over')"
+                  ondrop="handlePromoImgDrop(event)">
+                  <i class="ti ti-cloud-upload"></i>
+                  <div class="iuz-title">Upload an image for this promo slide</div>
+                  <div class="iuz-sub">JPG, PNG · Recommended: 600×80px · Max 2MB</div>
+                </div>
+                <div class="img-preview-strip" id="pe-img-strip"></div>
+              </div>
+
+              <div style="display:flex;gap:10px;">
+                <button class="tb-btn tb-btn-red" onclick="savePromoSlide()" style="flex:1;justify-content:center;"><i class="ti ti-check"></i>Apply Changes</button>
+                <button class="tb-btn" onclick="deletePromoSlide()" style="color:#e53935;border-color:#e53935;"><i class="ti ti-trash"></i>Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /admin-app -->
+
+<!-- ════════ MODALS ════════ -->
+
+<!-- Add/Edit Product Modal -->
+<div class="modal-bg hidden" id="modal-product">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title"><i class="ti ti-package"></i><span id="modal-prod-title">Add New Product</span></div>
+      <button class="modal-close" onclick="closeModal('modal-product')"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="prod-edit-idx"/>
+      <div class="form-grid">
+        <div class="form-group full"><label>Product Name *</label><input type="text" id="prod-name" placeholder="e.g. 8oz Hot Cup"/></div>
+        <div class="form-group"><label>SKU *</label><input type="text" id="prod-sku" placeholder="e.g. CL-001"/></div>
+        <div class="form-group"><label>Category *</label>
+          <select id="prod-cat">
+            <option value="">-- Select Category --</option>
+            <option>Earth Friendly</option><option>Cutlery</option><option>Cups & Lids</option>
+            <option>Hinged Lid</option><option>Plates, Bowls & Trays</option><option>Napkins</option>
+            <option>Bags</option><option>Food Wraps</option><option>Disposable Apparel</option>
+            <option>Janitorial</option><option>Other Products</option><option>Boxes, Circles & Pads</option>
+            <option>Black Containers</option><option>Aluminum Foil Pans</option>
+            <option>Catering Trays</option><option>Containers</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Price *</label>
+          <div class="input-prefix"><span>$</span><input type="text" id="prod-price" placeholder="0.00"/></div>
+        </div>
+        <div class="form-group"><label>Unit (per case, each, etc.)</label><input type="text" id="prod-unit" placeholder="e.g. /cs  or  /ea"/></div>
+        <div class="form-group"><label>Status</label>
+          <select id="prod-status"><option value="active">Active</option><option value="inactive">Inactive</option></select>
+        </div>
+        <div class="form-group full"><label>Description</label><textarea id="prod-desc" placeholder="Short product description…"></textarea></div>
+        <div class="form-group full"><label>Notes / Tags</label><input type="text" id="prod-notes" placeholder="e.g. bestseller, eco-friendly, bulk"/>
+          <span class="form-hint">Comma-separated tags for internal reference.</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="tb-btn" onclick="closeModal('modal-product')">Cancel</button>
+      <button class="tb-btn tb-btn-red" onclick="saveProduct()"><i class="ti ti-check"></i>Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit Promotion Modal -->
+<div class="modal-bg hidden" id="modal-promo">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title"><i class="ti ti-rosette-discount"></i><span id="modal-promo-title">New Promotion</span></div>
+      <button class="modal-close" onclick="closeModal('modal-promo')"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="promo-edit-idx"/>
+      <div class="form-grid">
+        <div class="form-group full"><label>Promotion Name *</label><input type="text" id="promo-name" placeholder="e.g. Summer Sale 2026"/></div>
+        <div class="form-group"><label>Coupon Code *</label><input type="text" id="promo-code" placeholder="e.g. SUMMER10" style="text-transform:uppercase;"/></div>
+        <div class="form-group"><label>Discount Type *</label>
+          <select id="promo-type" onchange="updatePromoTypeUI()">
+            <option value="pct">Percentage Off (%)</option>
+            <option value="flat">Fixed Amount Off ($)</option>
+            <option value="free">Free Delivery</option>
+          </select>
+        </div>
+        <div class="form-group" id="promo-val-group"><label>Discount Value *</label>
+          <div class="input-prefix"><span id="promo-val-prefix">%</span><input type="number" id="promo-val" placeholder="10"/></div>
+        </div>
+        <div class="form-group"><label>Min. Order Amount ($)</label>
+          <div class="input-prefix"><span>$</span><input type="number" id="promo-min" placeholder="0"/></div>
+        </div>
+        <div class="form-group"><label>Max Uses (0 = unlimited)</label><input type="number" id="promo-uses" placeholder="0"/></div>
+        <div class="form-group"><label>Start Date</label><input type="date" id="promo-start"/></div>
+        <div class="form-group"><label>End Date</label><input type="date" id="promo-end"/></div>
+        <div class="form-group full"><label>Applies To</label>
+          <select id="promo-applies">
+            <option value="all">All Products</option>
+            <option value="cat">Specific Category</option>
+          </select>
+        </div>
+        <div class="form-group full"><label>Description / Internal Notes</label><textarea id="promo-desc" placeholder="Internal notes about this promotion…"></textarea></div>
+        <div class="form-group full">
+          <label>Active</label>
+          <div class="toggle-wrap">
+            <label class="toggle"><input type="checkbox" id="promo-active" checked/><span class="toggle-slider"></span></label>
+            <span class="toggle-label">Promotion is live on site</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="tb-btn" onclick="closeModal('modal-promo')">Cancel</button>
+      <button class="tb-btn tb-btn-red" onclick="savePromo()"><i class="ti ti-check"></i>Save Promotion</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Category Modal -->
+<div class="modal-bg hidden" id="modal-cat">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-header">
+      <div class="modal-title"><i class="ti ti-category"></i>Add Category</div>
+      <button class="modal-close" onclick="closeModal('modal-cat')"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>Category Name *</label><input type="text" id="cat-name" placeholder="e.g. Disposable Gloves"/></div>
+      <div class="form-group"><label>Icon (Tabler icon name)</label><input type="text" id="cat-icon" placeholder="e.g. ti-hand"/></div>
+      <div class="form-group"><label>Description</label><textarea id="cat-desc" placeholder="Brief description of this category…"></textarea></div>
+      <div class="form-group">
+        <label>Status</label>
+        <div class="toggle-wrap"><label class="toggle"><input type="checkbox" id="cat-active" checked/><span class="toggle-slider"></span></label><span class="toggle-label">Active</span></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="tb-btn" onclick="closeModal('modal-cat')">Cancel</button>
+      <button class="tb-btn tb-btn-red" onclick="saveCat()"><i class="ti ti-check"></i>Add Category</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bulk Price Modal -->
+<div class="modal-bg hidden" id="modal-bulk">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-header">
+      <div class="modal-title"><i class="ti ti-percentage"></i>Bulk Price Adjustment</div>
+      <button class="modal-close" onclick="closeModal('modal-bulk')"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>Apply To</label>
+        <select id="bulk-cat"><option value="all">All Products</option>
+          <option>Earth Friendly</option><option>Cutlery</option><option>Cups & Lids</option>
+          <option>Bags</option><option>Containers</option><option>Catering Trays</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Adjustment Type</label>
+        <select id="bulk-type"><option value="increase">Increase by %</option><option value="decrease">Decrease by %</option><option value="flat-increase">Increase by $</option><option value="flat-decrease">Decrease by $</option></select>
+      </div>
+      <div class="form-group"><label>Amount</label>
+        <div class="input-prefix"><span id="bulk-prefix">%</span><input type="number" id="bulk-amount" placeholder="5"/></div>
+      </div>
+      <div style="background:var(--red-light);border-radius:7px;padding:10px 14px;font-size:12px;color:#a01216;">
+        <i class="ti ti-alert-triangle" style="margin-right:5px;"></i>This will update prices for all matching products. This action can be undone by re-adjusting.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="tb-btn" onclick="closeModal('modal-bulk')">Cancel</button>
+      <button class="tb-btn tb-btn-red" onclick="applyBulkPriceConfirm()"><i class="ti ti-check"></i>Apply Adjustment</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Admin Modal -->
+<div class="modal-bg hidden" id="modal-admin">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-header">
+      <div class="modal-title"><i class="ti ti-user-plus"></i>Add Admin User</div>
+      <button class="modal-close" onclick="closeModal('modal-admin')"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>Full Name *</label><input type="text" id="new-admin-name" placeholder="Jane Smith"/></div>
+      <div class="form-group"><label>Username *</label><input type="text" id="new-admin-user" placeholder="jsmith"/></div>
+      <div class="form-group"><label>Email *</label><input type="email" id="new-admin-email" placeholder="jane@dfwdisposable.com"/></div>
+      <div class="form-group"><label>Role</label>
+        <select id="new-admin-role"><option>Super Administrator</option><option>Product Manager</option><option>Marketing</option><option>Read Only</option></select>
+      </div>
+      <div class="form-group"><label>Temporary Password *</label><input type="password" id="new-admin-pass" placeholder="Min. 8 characters"/></div>
+    </div>
+    <div class="modal-footer">
+      <button class="tb-btn" onclick="closeModal('modal-admin')">Cancel</button>
+      <button class="tb-btn tb-btn-red" onclick="saveAdmin()"><i class="ti ti-check"></i>Add Admin</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="ti ti-check" id="toast-icon"></i><span id="toast-msg"></span></div>
+
+<script src="../js/admin.js"></script>
+</body>
+</html>
